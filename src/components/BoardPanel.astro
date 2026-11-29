@@ -14,7 +14,7 @@ const group = `${b.slug}-docs`;
 const done = b.status !== 'in-progress';
 const fallbackUrl = b.photo_fallback ? boardUrl(b.slug, b.photo_fallback) : null;
 const layoutSvg = b.layout_svg && !b.layout_placeholder ? inlineLayout(b.slug, b.layout_svg, `${b.title}: top-layer layout line drawing`) : null;
-const stages = done ? b.stages : [];
+const stages = b.stages; // an in-progress board shows the stages it has so far
 const k2 = (i: number) => String(i + 1).padStart(2, '0');
 
 const spec = [
@@ -57,11 +57,21 @@ const thumbsFor = (s: Board['stages'][number]) => [
             ))}
           </div>
         ) : (
-          <div class="in-progress">
-            <p class="eyebrow">CASE STUDY IN PROGRESS</p>
-            <p>{b.progress_note ?? 'The full write-up goes up once the board report is finished.'}</p>
-            <p class="goal"><span class="k">GOAL</span> <span set:html={text(b.target)} /></p>
-          </div>
+          <Fragment>
+            <div class="in-progress">
+              <p class="eyebrow">{stages.length ? 'BRING-UP AND RESULTS COMING' : 'CASE STUDY IN PROGRESS'}</p>
+              <p>{b.progress_note ?? 'The full write-up goes up once the board report is finished.'}</p>
+              <p class="goal"><span class="k">GOAL</span> <span set:html={text(b.target)} /></p>
+            </div>
+            {stages.length > 0 && (
+              <div class="ov-actions" style="margin-top:16px">
+                <button class="btn primary js-only" type="button" data-go="0">Walk through the design ▸</button>
+                {links.filter((l) => l.download).map((l) => (
+                  <a class="btn" href={boardUrl(b.slug, l.href!)} download>{l.label} ↓</a>
+                ))}
+              </div>
+            )}
+          </Fragment>
         )}
       </div>
       <dl class="spec">
@@ -110,7 +120,7 @@ const thumbsFor = (s: Board['stages'][number]) => [
           <div class="prose" set:html={s.html} />
         </details>
       )}
-      {i === stages.length - 1 && (
+      {i === stages.length - 1 && done && (
         <div class="result-block">
           <div class="result-pair">
             <div><div class="k">TARGET</div><div class="v" set:html={text(b.target)} /></div>

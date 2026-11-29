@@ -28,13 +28,14 @@ stats:
   - { label: "LED load", value: "49.3 mA", note: "all four LEDs on" }
   - { label: "555 output R", value: "≈ 18 Ω", note: "4.62 V → 3.74 V under load" }
   - { label: "Rise time", value: "89.4 ns", note: "datasheet ≈ 100 ns" }
-layout_placeholder: true
-layout_image: media/fig04-layout.png
+layout_svg: svg/board-1-layout.svg
+photo_fallback: svg/stackup-top.svg
 photo: media/fig07-powered-leds-on.jpg
 photo_alt: Board 1 powered from a barrel jack with the power LED and four red LEDs lit at four different brightness levels
 photo_caption: POWERED · four LEDs, four brightness levels (10 kΩ → 47 Ω)
 links:
   report: /downloads/board-1-report.pdf
+  gerbers: /downloads/board-1-gerbers.zip
   schematic: media/fig03-schematic.png
   model3d: null
 ---
@@ -100,8 +101,10 @@ keys:
   - { label: "Size", value: "3.5 × 2.0 in" }
   - { label: "Layers", value: "2, bottom = GND plane" }
   - { label: "Test points", value: "3 × 4-pin" }
-media: media/fig04-layout.png
-caption: Board layout in Altium
+media: layout_svg
+caption: Top copper, drawn trace by trace from my fabrication Gerbers
+media2: media/fig04-layout.png
+caption2: Board layout in Altium
 
 ## REVIEW & FAB — Review & fabrication
 A classmate did the peer review, and a TA checked it off as well.

@@ -11,7 +11,7 @@ wave: goodbad
 legend: ■ BAD  ■ GOOD
 readout: SAME CIRCUIT, TWO LAYOUTS · YELLOW = BAD · GREEN = GOOD
 layers: 2
-size: ""
+size: 91.4 × 81.2 mm (3.6 × 3.2 in)
 tool: Altium · JLCPCB
 assembly: Hand-soldered, 1206 parts
 summary: >-
@@ -29,14 +29,14 @@ stats:
   - { label: "5 V / 3.3 V", value: "5.09 / 3.32 V" }
   - { label: "Edge rise time", value: "2.95 / 3.11 ns", note: "good / bad, ≈ 115 MHz content" }
   - { label: "555 clock", value: "505.8 Hz", note: "65.7% duty" }
-layout_placeholder: true
-layout_image: media/fig04-layout.png
-layout_caption: "LAYOUT · good region (left) over the GND plane, bad region (right) with no plane"
+layout_svg: svg/board-2-layout.svg
+photo_fallback: svg/stackup-top.svg
 photo: media/fig05-bare-board.jpg
 photo_alt: Board 2 as received from JLCPCB, with the good region and bad region labeled on the silkscreen
 photo_caption: AS RECEIVED · bare board from JLCPCB
 links:
   report: /downloads/board-2-report.pdf
+  gerbers: /downloads/board-2-gerbers.zip
   schematic: media/fig03-schematic-inverters.png
   model3d: null
 ---
@@ -108,8 +108,10 @@ lead: Identical placement on both halves. The good side sits on a solid ground p
 keys:
   - { label: "Good", value: "solid plane, C5 at Vcc" }
   - { label: "Bad", value: "trace ground, C6 far away" }
-media: media/fig04-layout.png
-caption: Good region (left) over the GND plane; bad region (right) in the cutout with no plane
+media: layout_svg
+caption: Top copper, drawn trace by trace from my fabrication Gerbers
+media2: media/fig04-layout.png
+caption2: Good region (left) over the GND plane; bad region (right) in the cutout with no plane
 
 ## REVIEW & FAB — Review & fabrication
 - **Sept 19:** napkin sketch of the schematic
@@ -130,6 +132,8 @@ keys:
   - { label: "Assembly change", value: "R4: 10 kΩ → 1 kΩ" }
 media: media/fig05-bare-board.jpg
 caption: Board 2 as received from JLCPCB
+media2: media/fig13-jlcpcb-order.png
+caption2: JLCPCB's order page read the Gerbers as a 2-layer, 91.39 × 81.22 mm board
 
 ## BRING-UP — Bring-up
 All measurements used 10x probes on the board's own test points, each with ground pins right beside the signal pin.

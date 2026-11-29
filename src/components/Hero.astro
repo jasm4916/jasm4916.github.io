@@ -50,13 +50,13 @@ const k2 = (i: number) => String(i + 1).padStart(2, '0');
         <span class="sweep" aria-hidden="true"></span>
       </div>
 
-      <p class="softkey-cue js-only" aria-hidden="true"><span class="arr">▾</span> PRESS A SOFTKEY TO STEP THROUGH THE BUILD · PLAN → RESULTS</p>
+      <p class="softkey-cue js-only" aria-hidden="true"><span class="arr">▾</span> PRESS A SOFTKEY TO STEP THROUGH THE BUILD</p>
       {boards.map((b) => (
         <div class="softkey-bank" data-for={b.ch}>
-          {b.status === 'in-progress' || b.stages.length === 0 ? (
+          {b.stages.length === 0 ? (
             <p class="softkeys-wip">CH{b.ch} · CASE STUDY IN PROGRESS</p>
           ) : (
-            <div class="softkeys" role="tablist" aria-label={`${b.title}: design stages`}>
+            <div class="softkeys" role="tablist" aria-label={`${b.title}: design stages`} style={`--n:${b.stages.length}`}>
               {b.stages.map((s, i) => (
                 <button class="softkey" type="button" role="tab" id={`sk-${b.ch}-${s.slug}`} aria-controls={`board-${b.ch}/${s.slug}`}
                   aria-selected="false" tabindex={i === 0 ? 0 : -1} data-ch={b.ch} data-stage={i}>
@@ -90,8 +90,8 @@ const k2 = (i: number) => String(i + 1).padStart(2, '0');
       </nav>
       {boards.map((b) => (
         <div data-for={b.ch}>
-          <a class="open-case" href={`#board-${b.ch}`} data-start={b.status === 'in-progress' ? undefined : b.ch}>
-            {b.status === 'in-progress' ? `ABOUT BOARD ${b.ch} ↓` : `WALK THROUGH BOARD ${b.ch} ▸`}
+          <a class="open-case" href={`#board-${b.ch}`} data-start={b.stages.length === 0 ? undefined : b.ch}>
+            {b.stages.length === 0 ? `ABOUT BOARD ${b.ch} ↓` : `WALK THROUGH BOARD ${b.ch} ▸`}
           </a>
         </div>
       ))}

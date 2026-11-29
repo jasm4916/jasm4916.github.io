@@ -41,11 +41,13 @@ trace_markup = ''.join(
     f'<path class="trace" pathLength="1" style="--i:{i}" d="{d}" stroke-width="{w}"/>' for i, (d, w) in enumerate(traces)
 )
 
+# outline thickness scales with the board (Gerber units vary: µm for KiCad, mils for some Altium exports)
+ow = ovb[2] * 0.0046
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {ovb[2]:.3f} {ovb[3]:.3f}" role="img" aria-label="{label}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
 <style>
 .pads *{{fill:currentColor;stroke:none}} .pads{{opacity:.35}}
 .drills *{{fill:var(--board-bg,#08090a);stroke:none}}
-.outline *{{stroke:currentColor;stroke-width:350;fill:none}}
+.outline *{{stroke:currentColor;stroke-width:{ow:.2f};fill:none}}
 .trace{{fill:none;stroke:currentColor;opacity:.9}}
 </style>
 {nested(ovb, obody, "outline")}
