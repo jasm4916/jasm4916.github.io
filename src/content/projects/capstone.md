@@ -13,4 +13,4 @@ facts:
 ---
 A portable practice amp for guitar. The Daisy Seed3 runs neural amp models (NAM): small neural networks trained on real amps like a Fender Twin and a Marshall JCM800, followed by a chain of effects. A 7-inch touchscreen controls all of it.
 
-My part is that touchscreen and its link to the Seed. The UI follows our sponsor Kevin Hallquist's two rules: every knob opens one shared vertical slider instead of being dragged, and tapping an effect selects it while tapping it again bypasses it. Every change travels over the link as a small checked frame, and the Seed applies it to the sound, which is the loop the animation shows.
+My part is that touchscreen and its link to the Seed. The UI follows our sponsor Kevin Hallquist's two rules: every knob opens one shared vertical slider instead of being dragged, and tapping an effect selects it while tapping it again bypasses it. Every change travels over the link as a small checked frame, and the Seed applies it to the sound.

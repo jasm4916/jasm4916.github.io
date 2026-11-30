@@ -31,7 +31,7 @@ p{margin:16px 0 0;font-size:30px;color:#d2d5da;text-shadow:0 0 14px #000}
 <path d="${wave}" transform="translate(-30 60)" fill="none" stroke="#f5d547" stroke-width="5" stroke-linejoin="round" style="filter:drop-shadow(0 0 8px #f5d547)"/>
 </svg>
 <div class="t"><div class="top"><span class="ch">PCB PORTFOLIO · 4 BOARDS · CU BOULDER ECEN 3730</span><span class="run">● RUN</span></div>
-<div><h1>JACOB SMITH</h1><p>I design, build and measure circuit boards.</p></div>
+<div><h1>JACOB SMITH</h1><p>Electrical Engineering · CU Boulder</p></div>
 <div class="top"><span>SCHEMATIC → LAYOUT → FAB → BRING-UP → RESULTS</span><span class="dots"><span style="background:#f5d547"></span><span style="background:#4fd1e8"></span><span style="background:#f06bd0"></span><span style="background:#6fe39a"></span></span></div></div>
 </body></html>`;
 

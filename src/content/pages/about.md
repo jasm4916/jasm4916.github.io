@@ -1,6 +1,6 @@
 ---
 eyebrow: ABOUT
-title: The systems side of hardware
+title: Experience
 skills:
   - { group: "Hardware", items: ["PCB design (KiCad, Altium)", "Hand assembly and soldering", "Bring-up and scope measurement", "System integration and test"] }
   - { group: "Circuits and power", items: ["Circuit design", "LTSpice simulation", "SCADA", "DNP3", "RTU point mapping", "Protective relay testing"] }

@@ -38,7 +38,7 @@ const k2 = (i: number) => String(i + 1).padStart(2, '0');
           </div>
           <div>
             <h1>{home.name}</h1>
-            <p class="tagline">{home.tagline}</p>
+            {home.tagline && <p class="tagline">{home.tagline}</p>}
           </div>
           <div class="readout">{boards.map((b) => <span data-for={b.ch} set:html={text(b.readout)} />)}</div>
         </div>

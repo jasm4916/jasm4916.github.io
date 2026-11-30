@@ -7,8 +7,8 @@ place: College of Engineering & Applied Science
 color: "#6fe39a"
 scene: circuit
 lead: >-
-  The foundation under all of it: designing and simulating circuits, then building them as real
-  boards and measuring what they actually do.
+  Circuit design and simulation, PCB design from schematic to bring-up, embedded systems and
+  digital logic.
 ---
 - Circuit design and simulation in LTSpice.
 - ECEN 3730 Practical PCB Design: four boards, each taken from plan of record to measured results.

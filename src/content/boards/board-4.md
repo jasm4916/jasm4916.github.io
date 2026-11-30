@@ -75,7 +75,7 @@ keys:
 - **Uno shield footprint:** 68.6 × 69.0 mm, with the header rows labeled pin by pin (D0–D13, A0–A5 and the power pins).
 - **Test points:** labeled DAC, GATE and ISRC, plus one on the VRM input, so every step of the control loop can be probed.
 - **Clear labels:** the inputs read "DUT IN ≤12V · ONE AT A TIME", and JP1 reads 3A / 0.3A.
-- **A bit of fun:** the top edge is cut as a mountain skyline, with the CU logo in the silkscreen.
+- **Silkscreen and outline:** the top edge is cut as a mountain skyline, with the CU logo in the silkscreen.
 
 lead: My first 4-layer board, laid out in KiCad 10 as an Uno shield. The headers line up with the Uno's, and every node in the current loop has a labeled test point.
 keys:
