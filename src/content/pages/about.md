@@ -12,9 +12,10 @@ skills:
   - { group: "Circuits and power", items: ["Circuit design", "LTSpice simulation", "SCADA", "DNP3", "RTU point mapping", "Protective relay testing"] }
   - { group: "Embedded and digital", items: ["ESP32", "Arduino", "Verilog / FPGA (Vivado)", "Digital logic"] }
   - { group: "Software", items: ["Python", "C++", "MATLAB", "OpenCV", "Git"] }
+free_time: >-
+  I love anything outdoors, especially basketball and climbing. In my free time I like playing video games and
+  building my own software and electronics projects.
+free_time_caption: Flatirons, Boulder
+outro: After I graduate, I'm looking for a full-time role where I'm challenged, on projects that feel meaningful to me.
 ---
 I'm from Parker, Colorado, and I'm studying Electrical Engineering at CU Boulder. I've interned at Xcel Energy and The Boring Company, and this year my capstone team and I are building a portable guitar amp.
-
-Outside of class I love anything outdoors, especially basketball and climbing. I also play video games and build my own software and electronics projects.
-
-After I graduate, I'm looking for a full-time role where I'm challenged, on projects that feel meaningful to me.

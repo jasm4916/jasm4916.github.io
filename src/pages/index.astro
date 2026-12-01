@@ -15,6 +15,7 @@ import BoardsScene from '../components/scenes/BoardsScene.astro';
 import { md, text, withBase, getBoards } from '../lib/content';
 import { SITE } from '../site.config';
 import me from '../assets/me/jacob.jpg';
+import outdoors from '../assets/me/flatirons.jpg';
 
 const home = (await getEntry('pages', 'home'))!.data;
 const page = (await getEntry('pages', 'about'))!;
@@ -40,12 +41,18 @@ const demos = { amp: AmpScene, vehicle: VehicleScene } as const;
       <div class="me-photo">
         <Picture src={me} alt="Jacob Smith outdoors by a lake" widths={[300, 450, 525]} sizes="(min-width: 860px) 340px, 70vw"
           formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+        <figure class="me-inset">
+          <Picture src={outdoors} alt="Jacob looking out over the Flatirons in Boulder" widths={[160, 320]} sizes="160px" formats={['avif', 'webp']} loading="lazy" />
+          {page.data.free_time_caption && <figcaption>{page.data.free_time_caption}</figcaption>}
+        </figure>
       </div>
       <div class="me-text">
         {page.data.eyebrow && <p class="eyebrow">{page.data.eyebrow}</p>}
         <h1 id="me-h">{page.data.title}</h1>
         {page.data.greeting && <p class="me-tag">{page.data.greeting}</p>}
         <div class="prose me-intro" set:html={md(page.body ?? '')} />
+        {page.data.free_time && <p class="me-p" set:html={text(page.data.free_time)} />}
+        {page.data.outro && <p class="me-p" set:html={text(page.data.outro)} />}
         <div class="me-btns">
           <a class="btn primary" style="--k:var(--c1)" href={withBase(SITE.resume)} target="_blank" rel="noopener">Resume PDF ↗</a>
           <a class="btn" href="#contact">Contact</a>

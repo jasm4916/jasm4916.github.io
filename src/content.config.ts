@@ -88,6 +88,9 @@ const pages = defineCollection({
     greeting: opt,
     xp_title: opt,
     xp_intro: opt,
+    free_time: opt,
+    free_time_caption: opt,
+    outro: opt,
     skills: z.array(z.object({ group: str, items: z.array(str) })).default([]),
   }),
 });
