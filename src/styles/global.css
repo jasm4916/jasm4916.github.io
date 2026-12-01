@@ -488,8 +488,8 @@ html[data-mode="stage"] .open-case { display: none; }
 .xp .xp-h { margin: 0 0 6px; font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.02; }
 .me-p { max-width: 620px; margin: 0 0 14px; font-size: 18px; line-height: 1.7; color: var(--ink-2); }
 .me-intro p:last-child { margin-bottom: 14px; }
-.me-photo { margin: 0 0 34px 34px; }
-.me-inset { position: absolute; left: -34px; bottom: -34px; width: 38%; margin: 0; padding: 5px; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; transform: rotate(-4deg); box-shadow: 0 18px 44px rgba(0, 0, 0, .6); }
+.me-photo { margin: 0 0 38px 22px; }
+.me-inset { position: absolute; left: -22px; bottom: -38px; width: 46%; margin: 0; padding: 5px; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px; transform: rotate(-4deg); box-shadow: 0 18px 44px rgba(0, 0, 0, .6); }
 .me-inset img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
 .me-inset figcaption { padding: 5px 2px 1px; text-align: center; font-size: 10.5px; }
 @media (max-width: 480px) { .me-inset figcaption { font-size: 9.5px; letter-spacing: -.01em; } }
