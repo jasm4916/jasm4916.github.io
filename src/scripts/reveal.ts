@@ -1,6 +1,6 @@
 // Starts each scene's animation when it scrolls into view, and pauses it again off-screen.
 // `.in` is added once (it triggers the line-art draw-in); `.off` pauses the loops while hidden.
-const items = [...document.querySelectorAll<HTMLElement>('.xp, .demo-block')];
+const items = [...document.querySelectorAll<HTMLElement>('.xp, .demo-block, .work-card')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function countUp(el: SVGTextElement) {

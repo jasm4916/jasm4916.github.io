@@ -1,37 +1,129 @@
 ---
-import { getEntry } from 'astro:content';
+// Landing page: who I am first (photo + a short personal intro), then selected work, experience and skills.
+import { getCollection, getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import BoardPanel from '../components/BoardPanel.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import Lightbox from '../components/Lightbox.astro';
-import { getBoards } from '../lib/content';
+import RelayScene from '../components/scenes/RelayScene.astro';
+import TbmScene from '../components/scenes/TbmScene.astro';
+import HyperloopScene from '../components/scenes/HyperloopScene.astro';
+import CircuitScene from '../components/scenes/CircuitScene.astro';
+import AmpScene from '../components/scenes/AmpScene.astro';
+import VehicleScene from '../components/scenes/VehicleScene.astro';
+import BoardsScene from '../components/scenes/BoardsScene.astro';
+import { md, text, withBase, getBoards } from '../lib/content';
 import { SITE } from '../site.config';
+import me from '../assets/me/jacob.jpg';
 
+const home = (await getEntry('pages', 'home'))!.data;
+const page = (await getEntry('pages', 'about'))!;
+const roles = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const boards = await getBoards();
-const homeEntry = await getEntry('pages', 'home');
-if (!homeEntry) throw new Error('src/content/pages/home.md is missing');
-const home = homeEntry.data;
-const ch = boards.some((b) => b.ch === SITE.defaultBoard) ? SITE.defaultBoard : boards[0].ch;
+const scenes = { relay: RelayScene, tbm: TbmScene, hyperloop: HyperloopScene, circuit: CircuitScene } as const;
+const demos = { amp: AmpScene, vehicle: VehicleScene } as const;
 
-// Per-channel CSS, generated so adding board-5.md needs no CSS edits.
-const channelCss = boards
-  .map((b) => `html[data-ch="${b.ch}"]{--ch:${b.color}}html[data-ch="${b.ch}"] [data-for="${b.ch}"]{display:revert}html.js[data-ch="${b.ch}"] .board[data-board="${b.ch}"]{display:block}`)
-  .join('');
 ---
-<Base ch={ch} channelCss={channelCss}>
-  <SiteNav name={home.name ?? ''} tag={home.nav_tag ?? ''} current="boards" />
+<Base>
+  <script is:inline>
+    // Old links pointed at the boards on the home page (/#board-3/...); they live at /boards/ now.
+    (function () {
+      var go = function () { if (/^#board-\d/.test(location.hash)) location.replace('boards/' + location.hash); };
+      go();
+      addEventListener('hashchange', go);
+    })();
+  </script>
+  <SiteNav name={home.name ?? ''} tag={home.nav_tag ?? ''} current="about" />
   <main id="main" class="wrap">
-    <Hero boards={boards} home={home as any} ch={ch} />
-    <div class="cards-area" id="case-studies">
-      {boards.map((b, i) => (
-        <BoardPanel board={b} prev={boards[(i + boards.length - 1) % boards.length]} next={boards[(i + 1) % boards.length]}
-          total={boards.length} active={b.ch === ch} />
-      ))}
-    </div>
+    <section class="me" aria-labelledby="me-h">
+      <div class="me-photo">
+        <Picture src={me} alt="Jacob Smith outdoors by a lake" widths={[300, 450, 525]} sizes="(min-width: 860px) 340px, 70vw"
+          formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+      </div>
+      <div class="me-text">
+        {page.data.eyebrow && <p class="eyebrow">{page.data.eyebrow}</p>}
+        <h1 id="me-h">{page.data.title}</h1>
+        {page.data.greeting && <p class="me-tag">{page.data.greeting}</p>}
+        <div class="prose me-intro" set:html={md(page.body ?? '')} />
+        <div class="me-btns">
+          <a class="btn primary" style="--k:var(--c1)" href={withBase(SITE.resume)} target="_blank" rel="noopener">Resume PDF ↗</a>
+          <a class="btn" href="#contact">Contact</a>
+          {SITE.linkedin && <a class="btn" href={SITE.linkedin} target="_blank" rel="noopener me">LinkedIn ↗</a>}
+        </div>
+      </div>
+    </section>
+
+    <section class="work" aria-labelledby="work-h">
+      <p class="eyebrow" id="work-h">SELECTED WORK</p>
+      <div class="work-grid">
+        <a class="work-card" href={withBase('/boards/')} style="--k:var(--c3)">
+          <span class="work-media scene-media"><BoardsScene boards={boards} /></span>
+          <span class="work-body">
+            <span class="work-eye">ECEN 3730 · PRACTICAL PCB DESIGN</span>
+            <span class="work-title">Four PCBs, from plan of record to measured results</span>
+            <span class="work-chs">{boards.map((b) => <span style={`--k:${b.color}`}>CH{b.ch} {b.short}</span>)}</span>
+            <span class="work-go">Open the boards →</span>
+          </span>
+        </a>
+        {projects.map((p) => {
+          const Demo = p.data.demo ? demos[p.data.demo] : null;
+          return (
+            <a class="work-card" href={withBase(`/projects/#${p.id}`)} style={`--k:${p.data.color}`}>
+              <span class="work-media scene-media">{Demo && <Demo />}</span>
+              <span class="work-body">
+                <span class="work-eye">{p.data.eyebrow.split(' · ')[0]}</span>
+                <span class="work-title">{p.data.title}</span>
+                {p.data.role && <span class="work-role"><b>MY PART</b> {p.data.role}</span>}
+                <span class="work-go">See the project →</span>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <header class="page-head xp-head" id="experience">
+      <h2>{page.data.xp_title}</h2>
+      {page.data.xp_intro && <p class="intro" set:html={text(page.data.xp_intro)} />}
+      <nav class="xp-index" aria-label="Experience">
+        {roles.map((r) => <a href={`#${r.id}`} style={`--k:${r.data.color}`}><span class="dot"></span>{r.data.org}</a>)}
+      </nav>
+    </header>
+
+    {roles.map((r, i) => {
+      const Scene = scenes[r.data.scene];
+      return (
+        <article class={`xp${i % 2 ? ' flip' : ''}`} id={r.id} style={`--k:${r.data.color}`} aria-labelledby={`${r.id}-h`}>
+          <div class="xp-scene">
+            <div class="xp-screen"><Scene metric={r.data.metric} /></div>
+          </div>
+          <div class="xp-text">
+            <p class="xp-meta">{[r.data.dates, r.data.place].filter(Boolean).join(' · ')}</p>
+            <h3 class="xp-h" id={`${r.id}-h`}>{r.data.org}</h3>
+            <p class="xp-role">{r.data.role}</p>
+            <p class="xp-lead" set:html={text(r.data.lead)} />
+            <div class="prose xp-list" set:html={md(r.body ?? '')} />
+          </div>
+        </article>
+      );
+    })}
+
+    {(page.data.skills ?? []).length > 0 && (
+      <section class="bench" aria-labelledby="bench-h">
+        <p class="eyebrow" id="bench-h">ON THE BENCH</p>
+        <div class="bench-grid">
+          {(page.data.skills ?? []).map((g) => (
+            <div class="bench-group">
+              <h3>{g.group}</h3>
+              <ul>{g.items.map((s) => <li>{s}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
     <SiteFooter label={home.contact_label ?? ''} footer={home.footer ?? ''} />
   </main>
-  <Lightbox />
-  <script src="../scripts/app.ts"></script>
+  <script src="../scripts/reveal.ts"></script>
 </Base>

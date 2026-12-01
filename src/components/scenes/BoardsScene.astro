@@ -1,0 +1,126 @@
+---
+// Home-page card for the four ECEN 3730 boards: a PCB draws itself in, then the scope strip below
+// steps through CH1–CH4, and the board takes on each channel's color as its name comes up. 12 s loop.
+import type { Board } from '../../lib/content';
+interface Props { boards: Board[] }
+const boards = Astro.props.boards.slice(0, 4);
+const col = (i: number) => boards[i]?.color ?? '#e6e8eb';
+const [c1, c2, c3, c4] = [0, 1, 2, 3].map(col);
+
+// Lane traces: x 110 → 590, each lane centered on its own y.
+const X0 = 110, X1 = 590;
+function square(y: number, period: number, duty: number, a = 10) {
+  let d = `M${X0} ${y + a}`;
+  for (let x = X0; x < X1; x += period) {
+    const hi = Math.min(x + period * duty, X1);
+    d += ` V${y - a} H${hi.toFixed(0)}`;
+    if (hi < X1) d += ` V${y + a} H${Math.min(x + period, X1)}`;
+  }
+  return d;
+}
+function ringing(y: number, period: number, a = 10) {
+  // a clean edge followed by a small decaying overshoot (the good-vs-bad layout board)
+  let d = `M${X0} ${y + a}`;
+  for (let x = X0; x < X1; x += period) {
+    d += ` V${y - a}`;
+    for (let t = 2; t <= period / 2 && x + t <= X1; t += 2) {
+      const r = a * 0.55 * Math.exp(-t / 9) * Math.sin(t / 2.2);
+      d += ` L${x + t} ${(y - a - r).toFixed(1)}`;
+    }
+    if (x + period / 2 < X1) d += ` V${y + a} H${Math.min(x + period, X1)}`;
+  }
+  return d;
+}
+function sine(y: number, period: number, a = 10) {
+  let d = `M${X0} ${y}`;
+  for (let x = X0; x <= X1; x += 3) d += ` L${x} ${(y - a * Math.sin(((x - X0) / period) * Math.PI * 2)).toFixed(1)}`;
+  return d;
+}
+const lanes = [
+  { y: 302, d: square(302, 60, 0.67) },
+  { y: 336, d: ringing(336, 120) },
+  { y: 370, d: square(370, 40, 0.5) },
+  { y: 404, d: sine(404, 80) },
+];
+
+// PCB art (illustrative): header J1 on the left, U1 in the middle, four resistors to a ground rail.
+const pins = [128, 142, 156, 170];
+const res = [104, 134, 164, 194];
+const traces = [
+  ...pins.map((y) => `M210 ${y} H278`),
+  ...pins.map((py, i) => { const dy = res[i] - py; return `M366 ${py} H${396 - Math.abs(dy)} L396 ${res[i]}`; }),
+  ...res.map((y) => `M418 ${y} H444`),
+  'M314 182 V194', 'M330 182 V194',
+];
+---
+<svg class="scene bds" viewBox="0 0 640 440" role="img"
+  aria-label="Animation: a circuit board draws itself in, then a four-channel scope steps through the four boards, CH1 to CH4, and the board changes to each channel's color.">
+  <g class="names">
+    {boards.map((b, i) => (
+      <text x="320" y="34" text-anchor="middle" class="name" style={`fill:${b.color};animation-delay:${i === 0 ? 0 : -(12 - 3 * i)}s`}>
+        CH{b.ch} · {b.title.toUpperCase()}
+      </text>
+    ))}
+  </g>
+  <circle cx="588" cy="30" r="4" class="run" /><text x="598" y="34" class="t">RUN</text>
+
+  <g class="pcb-art">
+    <g class="neon">
+      <path class="draw" pathLength="1" d="M182 58 H458 Q470 58 470 70 V236 Q470 248 458 248 H182 Q170 248 170 236 V70 Q170 58 182 58 Z" />
+      {traces.map((d, i) => <path class="draw tr" pathLength="1" d={d} style={`transition-delay:${0.4 + i * 0.06}s`} />)}
+      <path class="draw tr bus" pathLength="1" d="M444 104 V218 L430 232 H206" style="transition-delay:1.4s" />
+      <rect x="290" y="118" width="64" height="64" rx="3" class="draw" pathLength="1" />
+      {pins.map((y) => <path d={`M278 ${y} H290 M354 ${y} H366`} />)}
+      <rect x="306" y="194" width="32" height="12" rx="6" />
+    </g>
+    <g class="pads">
+      {pins.map((y) => <rect x="198" y={y - 5} width="12" height="10" rx="1.5" />)}
+      {res.map((y) => <Fragment><rect x="396" y={y - 4} width="8" height="8" rx="1" /><rect x="410" y={y - 4} width="8" height="8" rx="1" /></Fragment>)}
+      {res.map((y) => <circle cx="444" cy={y} r="3.5" />)}
+      {[[186, 74], [454, 74], [186, 232], [454, 232]].map(([x, y]) => <circle cx={x} cy={y} r="5" class="hole" />)}
+    </g>
+    <text x="196" y="116" class="t lbl">J1</text>
+    <text x="322" y="154" text-anchor="middle" class="t lbl">U1</text>
+    <text x="407" y="92" text-anchor="middle" class="t lbl">R1–R4</text>
+  </g>
+
+  <g class="scope">
+    <rect x="40" y="280" width="560" height="144" rx="8" class="frame" />
+    <path d="M110 280 V424 M230 280 V424 M350 280 V424 M470 280 V424 M40 319 H600 M40 353 H600 M40 387 H600" class="grat" />
+    {lanes.map((l, i) => (
+      <g class="lane" style={`--k:${col(i)};animation-delay:${i === 0 ? 0 : -(12 - 3 * i)}s`}>
+        <text x="54" y={l.y + 4} class="ch">CH{i + 1}</text>
+        <path class="draw wv" pathLength="1" d={l.d} style={`transition-delay:${1.2 + i * 0.15}s`} />
+      </g>
+    ))}
+    <path d="M110 284 V420" class="sweep" />
+  </g>
+</svg>
+
+<style define:vars={{ c1, c2, c3, c4 }}>
+  .bds { width: 100%; height: auto; display: block; color: var(--c1); }
+  .pcb-art { color: var(--c1); animation: bs-col 12s steps(1) infinite paused; }
+  .neon { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 7px color-mix(in srgb, currentColor 45%, transparent)); }
+  .tr { stroke-width: 2.2; }
+  .bus { stroke-width: 3.4; }
+  .pads { fill: currentColor; fill-opacity: .55; }
+  .pads .hole { fill: none; stroke: currentColor; stroke-opacity: .5; stroke-width: 1.4; }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.6, 0, .2, 1); }
+  :global(.in) .draw { stroke-dashoffset: 0; }
+  .t { font-family: var(--f-mono); font-size: 11px; fill: #8d939b; }
+  .lbl { fill: currentColor; fill-opacity: .8; font-size: 10px; }
+  .run { fill: #6fe39a; animation: bs-blink 1.2s steps(1) infinite paused; }
+  .name { font-family: var(--f-display); font-weight: 700; font-size: 17px; letter-spacing: .06em; opacity: 0; animation: bs-on 12s steps(1) infinite paused; }
+  .frame { fill: #050607; stroke: #23262b; }
+  .grat { stroke: #1d2522; stroke-width: 1; fill: none; }
+  .lane { opacity: .28; animation: bs-on-dim 12s steps(1) infinite paused; }
+  .ch { font-family: var(--f-mono); font-size: 12px; font-weight: 600; fill: var(--k); }
+  .wv { fill: none; stroke: var(--k); stroke-width: 1.8; filter: drop-shadow(0 0 3px var(--k)); }
+  .sweep { stroke: #e6e8eb; stroke-opacity: .35; stroke-width: 1.5; animation: bs-sweep 3s linear infinite paused; }
+  @keyframes bs-col { 0% { color: var(--c1); } 25% { color: var(--c2); } 50% { color: var(--c3); } 75% { color: var(--c4); } }
+  @keyframes bs-on { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+  @keyframes bs-on-dim { 0% { opacity: 1; } 25%, 100% { opacity: .28; } }
+  @keyframes bs-blink { 0% { opacity: 1; } 50% { opacity: .2; } }
+  @keyframes bs-sweep { from { transform: translateX(0); } to { transform: translateX(480px); } }
+  @media (prefers-reduced-motion: reduce) { .draw { stroke-dashoffset: 0; transition: none; } }
+</style>

@@ -63,7 +63,7 @@ const boards = await getBoards();
       </article>
     ))}
 
-    <a class="boards-teaser" href={withBase('/')}>
+    <a class="boards-teaser" href={withBase('/boards/')}>
       <span class="eyebrow">ALSO</span>
       <span class="bt-title">Four PCBs, from plan of record to measured results</span>
       <span class="bt-chs">{boards.map((b) => <span style={`--k:${b.color}`}>CH{b.ch}</span>)}</span>

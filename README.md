@@ -1,6 +1,6 @@
 # Jacob Smith · PCB portfolio
 
-An oscilloscope-themed portfolio. The home page is the instrument: four ECEN 3730 boards as design-process case studies. `/projects/` has the capstone touchscreen demo and the vehicle; `/about/` has an animated scene for each role.
+An oscilloscope-themed portfolio. The home page is about me: a photo and short intro, selected work, then an animated scene for each role and my skills. `/boards/` is the instrument: four ECEN 3730 boards as design-process case studies (old `/#board-N` links redirect there). `/projects/` has the capstone touchscreen demo and the vehicle. `/about/` redirects home.
 It's a static Astro site with self-hosted fonts and no external services, about 5 KB of JavaScript, and it reads fine with JS off.
 It's hosted on GitHub Pages at **https://jasm4916.github.io/**.
 
@@ -27,7 +27,7 @@ npm run boards    # regenerate board layouts from Gerber zips
 | `src/content/boards/board-N.md` | Each board: frontmatter (specs, stats, summary, links) and six `## STAGE — Title` sections |
 | `src/content/projects/*.md` | Projects page entries (capstone, vehicle): `demo`, `role`, `facts`; the body is the write-up |
 | `src/content/pages/home.md` | Name, tagline, course credit, contact label, footer |
-| `src/content/pages/about.md`, `projects.md` | Each page's header (eyebrow, title, intro) and the About page's "On the bench" skills |
+| `src/content/pages/about.md`, `projects.md` | about.md is the home page: intro next to the photo (`src/assets/me/jacob.jpg`), experience intro, "On the bench" skills. projects.md is that page's header |
 | `src/content/experience/*.md` | One file per role on the About page: org, role, dates, colour, which animated scene to show, lead sentence, bullets |
 | `src/lib/captures.ts`, `src/components/SimScope.astro` | The redrawn scope captures shown on the boards instrument: timebase, scales, Meas readouts, waveform shapes and the callout text. A comparison stage uses them via `sim_a`, `sim_b` and `verdict`; the original screenshots stay linked as "original A · B" |
 | `src/components/scenes/` | The animated line-art scenes (relay trip, TBM cutter head, Hyperloop, FPGA clock divider, vehicle) |

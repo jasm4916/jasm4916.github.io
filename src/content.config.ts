@@ -75,7 +75,7 @@ const experience = defineCollection({
 
 const pages = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/pages' }),
-  // home.md holds the site-wide copy; about.md / projects.md hold each page's header.
+  // home.md holds the site-wide copy; about.md is the landing page (intro, experience, skills); projects.md is that page's header.
   schema: z.object({
     name: opt,
     nav_tag: opt,
@@ -85,6 +85,9 @@ const pages = defineCollection({
     footer: opt,
     eyebrow: opt,
     title: opt,
+    greeting: opt,
+    xp_title: opt,
+    xp_intro: opt,
     skills: z.array(z.object({ group: str, items: z.array(str) })).default([]),
   }),
 });

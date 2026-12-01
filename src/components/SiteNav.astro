@@ -3,9 +3,9 @@ import { withBase } from '../lib/content';
 interface Props { name: string; tag: string; current: 'boards' | 'projects' | 'about' }
 const { name, tag, current } = Astro.props;
 const links = [
-  { key: 'boards', label: 'BOARDS', href: withBase('/') },
+  { key: 'about', label: 'ABOUT', href: withBase('/') },
+  { key: 'boards', label: 'BOARDS', href: withBase('/boards/') },
   { key: 'projects', label: 'PROJECTS', href: withBase('/projects/') },
-  { key: 'about', label: 'ABOUT', href: withBase('/about/') },
 ];
 ---
 <header class="site-header">
